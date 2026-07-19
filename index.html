@@ -10451,6 +10451,17 @@ function escapeHtml(s) {
     mostrarConfig();
   }
 })();
+
+// Registra o Service Worker (sw.js) para o app continuar abrindo e
+// verificando QR Codes mesmo sem sinal nenhum, depois da primeira visita.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {
+      // Sem suporte/erro de registro: o site continua funcionando normalmente,
+      // só sem o modo offline.
+    });
+  });
+}
 </script>
 </body>
 </html>
